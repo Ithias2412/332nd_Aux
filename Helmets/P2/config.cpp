@@ -1089,12 +1089,12 @@ class XtdGearModels
                     description = "The man the myth the legend";
                     //image = "xxx";
                 };
-				class Cherryy
+				/* class Cherryy
                 {
                     label = "Cherryy";
                     description = "Piller of the community";
                     //image = "xxx";
-                };
+                }; */
 				/* class Cin
 				{
 					label = "Cin";
