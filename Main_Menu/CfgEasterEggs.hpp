@@ -1,0 +1,15 @@
+class 332nd_MenuEgg
+{
+	target="332nd_Menu_Subtitle";
+	textTime=0.9;
+	holdTime=3.5;
+	textReel="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+	lines[]=
+	{
+		"MENU BY FRANKENBURG",
+		"FRANKENBURG WAS HERE",
+		"BLAME FRANKENBURG",
+		"FRANKENBURG SAYS HI",
+		"PRAISE FRANKENBURG"
+	};
+};
