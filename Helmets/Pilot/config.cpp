@@ -122,7 +122,6 @@ class cfgWeapons
 	};
 	class 332nd_Helmet_Pilot_Cherryy: 332nd_Helmet_Pilot
 	{
-		scope = 1;
 		displayName="[332nd] Pilot Helmet (Cherryy)";
 		hiddenSelectionsTextures[]=
 		{
