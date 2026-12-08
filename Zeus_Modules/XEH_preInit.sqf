@@ -139,12 +139,21 @@ fnc_SB_DroidPopper = {
     params ["_unit", "_weapon", "_muzzle", "_mode", "_ammo", "_magazine", "_projectile", "_gunner"];
     _projectile addEventHandler ["Explode", { 
         params ["_projectile", "_position", "_velocity"]; 
-        _units = _position nearEntities [["JLTS_Droid_B1_E5"], 30];
+        _units = _position nearEntities [aux332_droidPopperTargets, 30];
         {
 			_x setDamage 1;
         } forEach _units;
     }];
 };
+
+aux332_droidPopperTargets = [
+    "JLTS_Droid_B1_E5",
+    "JLTS_Droid_B1_Commander",
+    "JLTS_Droid_B1_Crew",
+    "JLTS_Droid_B1_Pilot",
+    "WBK_3AS_B1_Baseclass",
+    "WBK_LS_B1_Baseclass"
+];
 
 WBK_ResetArmourHitPart = {
 				_this removeAllEventHandlers "HitPart";

@@ -1,66 +1,69 @@
-/*
-
 class CfgPatches
 {
 	class 332nd_ATRT
 	{
-		units[]=
+		author = "Frankenburg";
+		units[] =
 		{
-			"332nd_ATRT",
+			"332nd_ATRT"
 		};
-		weapons[]=
+		weapons[] =
 		{
 			"332nd_ATRT_Cfg_Weapons",
-			"332nd_ATRT_Weapon",
+			"332nd_ATRT_Weapon"
 		};
-		requiredVersion=0.1;
-		requiredAddons[]={};
+		requiredVersion = 0.1;
+		requiredAddons[] =
+		{
+			"ls_vehicles_atrt",
+			"ls_weapons_atrt",
+			"332nd_Ammo",
+			"332nd_Faction_Config",
+			"332nd_Faction_Infantry"
+		};
 	};
 };
 
-class CfgWeapons 
+class CfgWeapons
 {
-	class ls_uniform_atrt;
-	class ls_weapon_atrt_laserCannon;
+	class ls_uniform_base;
+	class ls_uniform_atrt: ls_uniform_base
+	{
+		class ItemInfo;
+	};
 	class 332nd_ATRT_Cfg_Weapons: ls_uniform_atrt
 	{
-		class ItemInfo
+		author = "Frankenburg";
+		scope = 1;
+		displayName = "[332nd] AT-RT";
+		class ItemInfo: ItemInfo
 		{
+			uniformClass = "332nd_ATRT";
 			containerClass = "Supply80";
 			mass = 100;
-			scope = 0;
-			type = 801;
-			uniformClass = "332nd_ATRT";
-			uniformModel = "-";
 		};
 	};
-	class 332nd_DC15L;
-	class 332nd_ATRT_Weapon: 332nd_DC15L
+	class ls_weapon_atrt_laserCannon;
+	class 332nd_ATRT_Weapon: ls_weapon_atrt_laserCannon
 	{
+		author = "Frankenburg";
+		scope = 1;
 		baseWeapon = "332nd_ATRT_Weapon";
 		displayName = "AT-RT Laser Cannon";
-		magazines[] = 
+		magazines[] =
 		{
-			"332nd_ATRT_Mag",
+			"332nd_ATRT_Mag"
 		};
 		magazineWell[] = {};
-		model = "\ls\core\addons\weapons_atrt\laserCannon\ls_weapon_atrt_laserCannon.p3d";
-		//modes[] = {"FullAuto","Single"};
-		handAnim[] = {"OFP2_ManSkeleton","\A3\Weapons_F_epa\LongRangeRifles\DMR_01\Data\Anim\dmr_01.rtm","ls_atrt_skeleton","\ls\core\addons\animations\data\vehicle\atrt\atrt_standIdle.rtm"};
-		modelOptics = "\A3\weapons_f\reticle\Optics_Gunner_02_F.p3d";
-		useModelOptics = 1;
-		class OpticsModes
-		{
-			
-		};
 	};
 };
 
-class CfgMagazines 
+class CfgMagazines
 {
 	class 332nd_Base_Mag;
 	class 332nd_ATRT_Mag: 332nd_Base_Mag
 	{
+		author = "Frankenburg";
 		ammo = "332nd_Gas_Level_M2";
 		count = 100;
 		displayname = "[332nd] ATRT 100 Round Energy Cell";
@@ -69,49 +72,49 @@ class CfgMagazines
 	};
 };
 
-class CfgVehicles 
+class CfgVehicles
 {
-	class ls_vehicle_atrt_base;
-    class 332nd_ATRT: ls_vehicle_atrt_base 
+	class ls_vehicle_atrt;
+	class 332nd_ATRT: ls_vehicle_atrt
 	{
 		displayName = "[332nd] AT-RT";
-        scope = 2;
-		author = "Ithias";
-        ls_crew = "332nd_Rilfeman_DC15C";
+		scope = 2;
+		scopeCurator = 2;
+		author = "Frankenburg";
+		ls_crew = "332nd_Rilfeman_DC15C";
 		faction = "332nd_Faction";
 		editorSubcategory = "ls_edsubcat_walkers";
 		uniformClass = "332nd_ATRT_Cfg_Weapons";
 		nakedUniform = "332nd_ATRT_Cfg_Weapons";
 		hiddenSelections[] = {"camo1", "camo2", "camo3", "camo4"};
-        hiddenSelectionsTextures[] = 
+		hiddenSelectionsTextures[] =
 		{
 			"\332nd_Aux\Vehicles\ATRT\Tex\camo1_co.paa",
 			"\ls\core\addons\vehicles_atrt\data\camo2_co.paa",
 			"\ls\core\addons\vehicles_atrt\data\camo3_co.paa",
 			"\332nd_Aux\Vehicles\ATRT\Tex\camo4_co.paa"
 		};
-        weapons[] = 
+		weapons[] =
 		{
 			"332nd_ATRT_Weapon"
 		};
-        respawnWeapons[] = 
+		respawnWeapons[] =
 		{
 			"332nd_ATRT_Weapon"
 		};
-        magazines[] = 
+		magazines[] =
 		{
 			"332nd_ATRT_Mag",
 			"332nd_ATRT_Mag",
 			"332nd_ATRT_Mag",
-			"332nd_ATRT_Mag",
+			"332nd_ATRT_Mag"
 		};
-        respawnMagazines[] = 
+		respawnMagazines[] =
 		{
 			"332nd_ATRT_Mag",
 			"332nd_ATRT_Mag",
 			"332nd_ATRT_Mag",
-			"332nd_ATRT_Mag",
+			"332nd_ATRT_Mag"
 		};
-    };
+	};
 };
-*/
