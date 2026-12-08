@@ -66,7 +66,7 @@ class CfgVehicles
 		displayName="EWEB";
 		//armor = 60;
 		editorPreview = "";
-		crew = "332nd_Droid_B1_Rifleman";		
+		crew = "332nd_Droid_B1_Crewman";		
 		crewVulnerable = 1;
 		crewExplosionProtection = 0;
 		class Turrets: Turrets

@@ -14,7 +14,9 @@ class CfgPatches
 		};
 		weapons[] =
 		{
-			"332nd_LAS_Energy_Cannons"
+			"332nd_LAS_Energy_Cannons",
+			"332nd_LAS_Side_Repeater",
+			"332nd_LAS_Side_Repeater_2"
 		};
 		requiredVersion = 0.1;
 	};
@@ -29,6 +31,13 @@ class CfgMagazines
 		displayNameShort = "Energy Cell";
 		ammo = "332nd_Gas_Level_M1_S";
 	};
+	class 3AS_LAS_1000Rnd_Z6_HE_Mag;
+	class 332nd_LAS_Side_Repeater_Mag: 3AS_LAS_1000Rnd_Z6_HE_Mag
+	{
+		displayName = "[332nd] LAS Side Repeater Energy Cell";
+		descriptionShort = "1000Rnd DC-15A Energy Cell";
+		ammo = "332nd_Gas_Level_S1";
+	};
 };
 
 class CfgWeapons
@@ -42,6 +51,44 @@ class CfgWeapons
 			"332nd_LAS_Energy_Cell"
 		};
 	};
+	class LMG_RCWS;
+	class 3AS_LAS_Z6_HE_W: LMG_RCWS
+	{
+		class manual;
+		class close;
+		class short;
+		class medium;
+		class far;
+	};
+	class 332nd_LAS_Side_Repeater: 3AS_LAS_Z6_HE_W
+	{
+		displayName = "[332nd] LAS Side Repeater";
+		magazines[] =
+		{
+			"332nd_LAS_Side_Repeater_Mag"
+		};
+		class manual: manual
+		{
+			reloadTime = "60 / 1800";
+		};
+		class close: close
+		{
+			reloadTime = "60 / 1800";
+		};
+		class short: short
+		{
+			reloadTime = "60 / 1800";
+		};
+		class medium: medium
+		{
+			reloadTime = "60 / 1800";
+		};
+		class far: far
+		{
+			reloadTime = "60 / 1800";
+		};
+	};
+	class 332nd_LAS_Side_Repeater_2: 332nd_LAS_Side_Repeater {};
 };
 
 class CfgVehicles
@@ -69,6 +116,10 @@ class CfgVehicles
 		class AnimationSources: AnimationSources
 		{
 			class Muzzle_flash;
+			class Muzzle_flash2;
+			class Muzzle_flash3;
+			class minigun;
+			class Minigun2;
 		};
 		class HitPoints: HitPoints
 		{
@@ -98,9 +149,14 @@ class CfgVehicles
 	};
 	class 3AS_LAS_Z6_Base_F: 3AS_LAS_Base_F
 	{
+		class Turrets;
 		class AnimationSources: AnimationSources
 		{
 			class Muzzle_flash: Muzzle_flash {};
+			class Muzzle_flash2: Muzzle_flash2 {};
+			class Muzzle_flash3: Muzzle_flash3 {};
+			class minigun: minigun {};
+			class Minigun2: Minigun2 {};
 		};
 		class HitPoints: HitPoints
 		{
@@ -130,9 +186,18 @@ class CfgVehicles
 	};
 	class 3AS_Rep_LAS_Z6_F: 3AS_LAS_Z6_Base_F
 	{
+		class Turrets: Turrets
+		{
+			class MainTurret;
+			class MainTurret1;
+		};
 		class AnimationSources: AnimationSources
 		{
 			class Muzzle_flash: Muzzle_flash {};
+			class Muzzle_flash2: Muzzle_flash2 {};
+			class Muzzle_flash3: Muzzle_flash3 {};
+			class minigun: minigun {};
+			class Minigun2: Minigun2 {};
 		};
 		class HitPoints: HitPoints
 		{
@@ -147,6 +212,10 @@ class CfgVehicles
 
 	class 332nd_LAS_1: 3AS_Rep_LAS_F
 	{
+
+		crew = "332nd_Pilot";
+
+		typicalCargo[] = {"332nd_Pilot"};
 		displayName = "[332nd] LAS-1";
 		scope = 2;
 		scopeCurator = 2;
@@ -224,6 +293,8 @@ class CfgVehicles
 	};
 	class 332nd_LAS_1A: 3AS_Rep_LAS_Z6_F
 	{
+		crew = "332nd_Pilot";
+		typicalCargo[] = {"332nd_Pilot"};
 		displayName = "[332nd] LAS-1A";
 		scope = 2;
 		scopeCurator = 2;
@@ -262,6 +333,49 @@ class CfgVehicles
 			class Muzzle_flash: Muzzle_flash
 			{
 				weapon = "332nd_LAS_Energy_Cannons";
+			};
+			class Muzzle_flash2: Muzzle_flash2
+			{
+				weapon = "332nd_LAS_Side_Repeater";
+			};
+			class Muzzle_flash3: Muzzle_flash3
+			{
+				weapon = "332nd_LAS_Side_Repeater_2";
+			};
+			class minigun: minigun
+			{
+				weapon = "332nd_LAS_Side_Repeater";
+			};
+			class Minigun2: Minigun2
+			{
+				weapon = "332nd_LAS_Side_Repeater_2";
+			};
+		};
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				weapons[] =
+				{
+					"332nd_LAS_Side_Repeater"
+				};
+				magazines[] =
+				{
+					"332nd_LAS_Side_Repeater_Mag",
+					"332nd_LAS_Side_Repeater_Mag"
+				};
+			};
+			class MainTurret1: MainTurret1
+			{
+				weapons[] =
+				{
+					"332nd_LAS_Side_Repeater_2"
+				};
+				magazines[] =
+				{
+					"332nd_LAS_Side_Repeater_Mag",
+					"332nd_LAS_Side_Repeater_Mag"
+				};
 			};
 		};
 		class HitPoints: HitPoints
