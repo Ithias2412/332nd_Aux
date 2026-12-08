@@ -137,6 +137,43 @@ class CfgCloudlets
 	{
         color[] = {{0.5,0,1,0.07},{0.5,0,1,0.07},{0.5,0,1,0.07},{0.25,0,0.5,0.004},{0,0,0,0.003}};
 	};
+
+	class Cmeasures1;
+	class 332nd_Cmeasures1_CIS: Cmeasures1
+	{
+		color[] = {{0.9,0,0,0.1},{1,1,1,0.25},{1,1,1,0}};
+		colorCoef[] = {0.9,0,0,0.1};
+		colorVar[] = {0,0,0,0};
+	};
+	class Cmeasures1L;
+	class 332nd_Cmeasures1L_CIS: Cmeasures1L
+	{
+		color[] = {{0.9,0,0,0.1},{1,1,1,0.25},{1,1,1,0}};
+		colorCoef[] = {0.9,0,0,0.1};
+		colorVar[] = {0,0,0,0};
+	};
+	class Cmeasures1M;
+	class 332nd_Cmeasures1M_CIS: Cmeasures1M
+	{
+		color[] = {{0.9,0,0,0.1},{1,1,1,0.25},{1,1,1,0}};
+		colorCoef[] = {0.9,0,0,0.1};
+		colorVar[] = {0,0,0,0};
+	};
+	class Cmeasures2;
+	class 332nd_Cmeasures2_CIS: Cmeasures2
+	{
+		color[] = {{0.8,0,0,-4},{1,1,1,-4},{1,1,1,-2},{1,1,1,0}};
+		colorCoef[] = {0.8,0,0,0.1};
+		colorVar[] = {0,0,0,0};
+	};
+	class Cmeasures3;
+	class 332nd_Cmeasures3_CIS: Cmeasures3
+	{
+		color[] = {{0.8,0,0,1}};
+		colorCoef[] = {0.8,0,0,1};
+		colorVar[] = {0,0,0,0};
+	};
+
 };
 
 class CfgLights
@@ -261,5 +298,13 @@ class CfgLights
 			quadratic = 1;
 			start = 0;
 		};
+	};
+	class 332nd_CmeasuresLight_CIS
+	{
+		ambient[] = {0.9,0,0,1};
+		brightness = 0.75;
+		color[] = {0.9,0,0,1};
+		diffuse[] = {1,1,1};
+		position[] = {0,0,0};
 	};
 };

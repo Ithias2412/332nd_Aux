@@ -10,7 +10,10 @@ class CfgPatches {
 			"332nd_CIS_E5_Shield",
         };
 		requiredVersion = 0.100000;
-		requiredAddons[] = {};
+		requiredAddons[] = 
+		{
+			"JLTS_weapons_shield",
+		};
 	};
 };
 //#include "xtdGear.hpp"

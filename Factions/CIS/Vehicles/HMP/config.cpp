@@ -155,15 +155,15 @@ class CfgVehicles
 		weapons[] = 
 		{
 			"332nd_HMP_Autocannon",
-			"CMFlareLauncher"
+			"332nd_CMFlareLauncher_CIS"
 		};
 		magazines[] = 
 		{
 			"332nd_HMP_Cannon_Mag",
 			"332nd_HMP_Cannon_Mag",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine"
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS"
 		};
 		class Turrets: Turrets
 		{
@@ -272,15 +272,15 @@ class CfgVehicles
 		weapons[] = 
 		{
 			"332nd_HMP_Autocannon",
-			"CMFlareLauncher"
+			"332nd_CMFlareLauncher_CIS"
 		};
 		magazines[] = 
 		{
 			"332nd_HMP_Cannon_Mag",
 			"332nd_HMP_Cannon_Mag",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine"
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS"
 		};
 		class Turrets: Turrets
 		{
@@ -332,15 +332,15 @@ class CfgVehicles
 		weapons[] = 
 		{
 			"332nd_HMP_Autocannon",
-			"CMFlareLauncher"
+			"332nd_CMFlareLauncher_CIS"
 		};
 		magazines[] = 
 		{
 			"332nd_HMP_Cannon_Mag",
 			"332nd_HMP_Cannon_Mag",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine",
-			"240Rnd_CMFlare_Chaff_Magazine"
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS",
+			"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS"
 		};
 		class Turrets: Turrets
 		{

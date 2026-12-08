@@ -426,7 +426,7 @@ class cfgWeapons
 		};
 	};
 	
-	class 332nd_Altred_Vest: 332nd_Trooper_Vest
+	class 332nd_Vest_Altred: 332nd_Trooper_Vest
 	{
 		scope = 1;
 		displayName="[332nd] Vest (Altred)";
@@ -678,7 +678,7 @@ class XtdGearInfos
             model = "332nd_Vest_Extended";
             Custom = "Rat";
 		};
-		class 332nd_Altred_Vest
+		class 332nd_Vest_Altred
 		{
             model = "332nd_Vest_Extended";
             Custom = "Altred";

@@ -28,6 +28,8 @@ class CfgVehicles
 		armor = 200;
 		editorPreview = "";
 		crew = "332nd_Droid_B1_Pilot";
+		weapons[] = {"3AS_MAF_Light_Canon","332nd_CMFlareLauncher_CIS"};
+		magazines[] = {"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells"};
 	};
 	class 332nd_CIS_MAF_Transport: 3AS_MAF_Transport_F
 	{
@@ -37,5 +39,7 @@ class CfgVehicles
 		armor = 200;
 		editorPreview = "";
 		crew = "332nd_Droid_B1_Pilot";
+		weapons[] = {"3AS_MAF_Light_Canon","332nd_CMFlareLauncher_CIS"};
+		magazines[] = {"332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","332nd_240Rnd_CMFlare_Chaff_Magazine_CIS","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells","3as_MAF_500Rnd_Light_shells"};
 	};
 };
