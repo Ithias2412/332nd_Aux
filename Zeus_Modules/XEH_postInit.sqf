@@ -1930,26 +1930,6 @@ RC_fnc_ToggleLowLight =
 	};
 }, {}, [DIK_SUBTRACT, [false, false, false]]] call CBA_fnc_addKeybind;
 
-fnc_SB_DroidPopper = {
-    params ["_unit", "_weapon", "_muzzle", "_mode", "_ammo", "_magazine", "_projectile", "_gunner"];
-    _projectile addEventHandler ["Explode", { 
-        params ["_projectile", "_position", "_velocity"]; 
-        _units = _position nearEntities [aux332_droidPopperTargets, 15];
-        {
-			_x setDamage 1;
-        } forEach _units;
-    }];
-};
-
-aux332_droidPopperTargets = [
-    "JLTS_Droid_B1_E5",
-    "JLTS_Droid_B1_Commander",
-    "JLTS_Droid_B1_Crew",
-    "JLTS_Droid_B1_Pilot",
-    "WBK_3AS_B1_Baseclass",
-    "WBK_LS_B1_Baseclass"
-];
-
 
 WBK_ResetArmourHitPart = {
 				_this removeAllEventHandlers "HitPart";
