@@ -26,6 +26,17 @@ class CfgVehicles
 	};
 	class ls_vehicle_laatle_base: Helicopter_Base_H
 	{
+		class RotorLibHelicopterProperties;
+		class HitPoints
+		{
+			class HitFuel;
+			class HitEngine;
+			class HitEngine_1;
+			class HitEngine_2;
+			class HitHRotor;
+			class HitVRotor;
+			class HitAvionics;
+		};
 		class Components
 		{
 			class TransportPylonsComponent
@@ -61,6 +72,107 @@ class CfgVehicles
 		{
 			speed = 300;
 			overchargeSpeed = 600;
+		};
+		liftForceCoef = 3;
+		bodyFrictionCoef = 1.9845;
+		cyclicAsideForceCoef = 2.8;
+		backRotorForceCoef = 1.8;
+		cyclicForwardForceCoef = 2;
+		acceleration = 450;
+		maxSpeed = 600;
+		brakeDistance = 400;
+		altFullForce = 137400;
+		altNoForce = 172400;
+		startDuration = 4.5;
+		fuelCapacity = 1000;
+		fuelConsumptionRate = 0.2;
+		gearUpTime = 1.5;
+		gearDownTime = 1.5;
+		gearsUpFrictionCoef = 0.001;
+		armor = 200;
+		armorStructural = 1;
+		explosionShielding = 0.33;
+		crewCrashProtection = 0;
+		crewVulnerable = 0;
+		epeImpulseDamageCoef = 0;
+		mainBladeRadius = 0.1;
+		tailBladeRadius = 0.7;
+		canFloat = 1;
+		waterLeakiness = 0.2;
+		waterResistanceCoef = 0.9;
+		waterLinearDampingCoefY = 3;
+		waterLinearDampingCoefX = 2;
+		waterAngularDampingCoef = 3;
+		maxFordingDepth = 110.65;
+		maximumLoad = 25000;
+		ace_cargo_space = 10;
+		class HitPoints: HitPoints
+		{
+			class HitFuel: HitFuel
+			{
+				armor = 1;
+				passThrough = 1;
+				minimalHit = 0.05;
+				explosionShielding = 1;
+			};
+			class HitEngine: HitEngine
+			{
+				armor = 0.7;
+				passThrough = 1;
+				minimalHit = 0.1;
+				explosionShielding = 3;
+			};
+			class HitEngine_1: HitEngine_1
+			{
+				armor = 0.7;
+				passThrough = 1;
+				minimalHit = 0.1;
+				explosionShielding = 3;
+			};
+			class HitEngine_2: HitEngine_2
+			{
+				armor = 0.7;
+				passThrough = 1;
+				minimalHit = 0.1;
+				explosionShielding = 3;
+			};
+			class HitHRotor: HitHRotor
+			{
+				armor = 4;
+				passThrough = 0.1;
+				minimalHit = 0.09;
+				explosionShielding = 2.5;
+			};
+			class HitVRotor: HitVRotor
+			{
+				armor = 3;
+				passThrough = 0.3;
+				minimalHit = 0.05;
+				explosionShielding = 6;
+			};
+			class HitAvionics: HitAvionics
+			{
+				armor = 2;
+				passThrough = 1;
+				minimalHit = 0.05;
+				explosionShielding = 1;
+			};
+		};
+		class RotorLibHelicopterProperties: RotorLibHelicopterProperties
+		{
+			RTDconfig = "A3\Air_F_Beta\Heli_Attack_02\RTD_Heli_Attack_02.xml";
+			autoHoverCorrection[] = {3.2,0,0};
+			defaultCollective = 0.805;
+			retreatBladeStallWarningSpeed = 83;
+			maxTorque = 5800;
+			stressDamagePerSec = 0.01;
+			maxHorizontalStabilizerLeftStress = 8000;
+			maxHorizontalStabilizerRightStress = 8000;
+			maxVerticalStabilizerStress = 4000;
+			horizontalWingsAngleCollMin = 0;
+			horizontalWingsAngleCollMax = 0;
+			maxMainRotorStress = 225000;
+			maxTailRotorStress = 225000;
 		};
 		class TransportMagazines {};
 		class TransportItems {};
