@@ -87,6 +87,8 @@ class CfgMagazineWells
 	};
 };
 
+class CowsSlot;
+
 class CfgWeapons
 {
 	class ls_rifle_base;
@@ -167,6 +169,20 @@ class CfgWeapons
 		class WeaponSlotsInfo: WeaponSlotsInfo
 		{
 			mass = 97;
+			class CowsSlot: CowsSlot
+			{
+				iconPinpoint = "center";
+				iconPosition[] = {0.715,0.258};
+				compatibleItems[] =
+				{
+					"ls_cows_dc17m_sniper",
+					"332nd_Mode_A_Zoom_2_Raised_Forward_2",
+					"332nd_Mode_B_Zoom_2_Raised_Forward_2",
+					"332nd_Mode_C_Zoom_2_Raised_Forward_2",
+					"332nd_Mode_D_Zoom_2_Raised_Forward_2",
+					"332nd_Mode_Seelig_Point_Zoom_2_Raised_Forward_2"
+				};
+			};
 		};
 	};
 	class 332nd_DC17M_Sniper: 332nd_DC17M

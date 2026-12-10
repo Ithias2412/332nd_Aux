@@ -881,7 +881,7 @@ class CfgGroups
 					class Unit0
 					{
 						side = 1;
-						vehicle = "332nd_CO";
+						vehicle = "332nd_CC";
 						rank = "LIEUTENANT";
 						position[] = {0,0,0};
 					};
