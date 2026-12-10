@@ -28,7 +28,7 @@ WBK_Droid_GrenadeThrow = {
     // 332nd-owned cooldown gate
     if !(isNil {_droid getVariable "nd332_B1NadeCooldown"}) exitWith {};
     private _mags = magazines _droid;
-    private _idx = _mags findIf {getText (configFile >> "CfgMagazines" >> _x >> "ammo") == "WBK_b1_DroidNade"};
+    private _idx = _mags findIf {getText (configFile >> "CfgMagazines" >> _x >> "ammo") == WBK_b1_DroidNade};
     if (_idx < 0) exitwith {};
 
     // Consume the magazine

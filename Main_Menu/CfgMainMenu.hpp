@@ -5,10 +5,14 @@ class 332nd_MainMenu
 		MENU_DATA(slide_1_co.paa),
 		MENU_DATA(slide_2_co.paa),
 		MENU_DATA(slide_3_co.paa),
-		MENU_DATA(slide_4_co.paa)
+		MENU_DATA(slide_4_co.paa),
+		MENU_DATA(slide_5_co.paa),
+		MENU_DATA(slide_6_co.paa)
 	};
 	credits[]=
 	{
+		"Screenshot by Cherryy",
+		"Screenshot by Cherryy",
 		"Screenshot by Cherryy",
 		"Screenshot by Cherryy",
 		"Screenshot by Cherryy",
