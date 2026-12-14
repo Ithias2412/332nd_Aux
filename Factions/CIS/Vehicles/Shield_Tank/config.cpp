@@ -14,7 +14,7 @@ class CfgPatches
             ""
         };
 		requiredVersion = 0.100000;
-		requiredAddons[] = {"cba_main", "A3_Weapons_F", "3AS_VehicleWeapons", "3AS_CIS_Armor_HeavyAAT"};
+		requiredAddons[] = {"cba_main", "A3_Weapons_F", "3AS_VehicleWeapons", "3AS_CIS_Armor_HeavyAAT", "332nd_CIS_Faction_Vehicles_AAT"};
 	};
 };
 
@@ -191,7 +191,19 @@ class CfgVehicles
 			};
 		};
 	};
-	class 3AS_Heavy_AAT_Flamer_F;
+	class 3AS_Heavy_AAT_Flamer_F: 3AS_Heavy_AAT_Base_F
+	{
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				class Turrets: Turrets
+				{
+					class CommanderOptics;
+				};
+			};
+		};
+	};
 	class 3AS_Heavy_AAT_Defoliator_F: 3AS_Heavy_AAT_Base_F
 	{
 		class Turrets: Turrets
@@ -226,6 +238,10 @@ class CfgVehicles
 						primaryObserver = 0;
 						gunBeg = "z_gun_L_muzzle";
 						gunEnd = "z_gun_L_chamber";
+						weapons[] = {"332nd_AAT_Repeater", "SmokeLauncher"};
+						minTurn = -25;
+						maxTurn = 25;
+						minElev = -25;
 					};
 				};
 			};
@@ -239,6 +255,22 @@ class CfgVehicles
 		editorPreview = "";
 		armor = 400;
 		crew = "332nd_Droid_B1_Crewman";
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				class Turrets: Turrets
+				{
+					class CommanderOptics: CommanderOptics
+					{
+						weapons[] = {"332nd_AAT_Repeater", "SmokeLauncher"};
+						minTurn = -25;
+						maxTurn = 25;
+						minElev = -25;
+					};
+				};
+			};
+		};
 	};
 	class 332nd_CIS_Defoliator: 3AS_Heavy_AAT_Defoliator_F
 	{
@@ -258,6 +290,10 @@ class CfgVehicles
 					{
 						gunBeg = "z_gun_L_muzzle";
 						gunEnd = "z_gun_L_chamber";
+						weapons[] = {"332nd_AAT_Repeater", "SmokeLauncher"};
+						minTurn = -25;
+						maxTurn = 25;
+						minElev = -25;
 					};
 				};
 			};
