@@ -11,7 +11,7 @@ class CfgPatches
             ""
         };
 		requiredVersion = 0.100000;
-		requiredAddons[] = {};
+		requiredAddons[] = {"101st_Crab"};
 	};
 };
 
@@ -24,6 +24,27 @@ class CfgVehicles
 	};
 	class 101st_Crab_Droid: StaticMGWeapon
 	{
+		class DestructionEffects
+		{
+			class Smoke
+			{
+				simulation = "particles";
+				type = "BarelDestructionSmoke";
+				position = "destructionEffect";
+				intensity = 0.5;
+				interval = 1;
+				lifeTime = 1;
+			};
+			class Sound
+			{
+				simulation = "sound";
+				type = "Fire";
+				position = "destructionEffect";
+				intensity = 1;
+				interval = 1;
+				lifeTime = 1;
+			};
+		};
 		class Turrets: Turrets
 		{
 			class MainTurret;

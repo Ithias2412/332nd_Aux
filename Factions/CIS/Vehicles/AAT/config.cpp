@@ -12,16 +12,43 @@ class CfgPatches
             ""
         };
 		requiredVersion = 0.100000;
-		requiredAddons[] = {};
+		requiredAddons[] = {"3AS_AAT"};
 	};
 };
 
 class CfgVehicles
 {
-	class Tank_F;
+	class LandVehicle;
+	class Tank: LandVehicle
+	{
+		class NewTurret;
+	};
+	class Tank_F: Tank
+	{
+		class Turrets
+		{
+			class MainTurret: NewTurret
+			{
+				class Turrets
+				{
+					class CommanderOptics;
+				};
+			};
+		};
+	};
 	class 3AS_AAT_base_F: Tank_F
 	{
 		class HitPoints;
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				class Turrets: Turrets
+				{
+					class CommanderOptics;
+				};
+			};
+		};
 	};
 	class 3AS_CIS_AAT_base_F: 3AS_AAT_base_F
 	{
@@ -59,6 +86,26 @@ class CfgVehicles
 		//armor = 60;
 		editorPreview = "";
 		crew = "332nd_Droid_B1_Crewman";
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				class Turrets: Turrets
+				{
+					class CommanderOptics: CommanderOptics
+					{
+						minTurn = -25;
+						maxTurn = 25;
+						minOutTurn = -25;
+						maxOutTurn = 25;
+						isPersonTurret = 0;
+						gunnerAction = "mbt2_slot2b_out";
+						inGunnerMayFire = 1;
+						outGunnerMayFire = 1;
+					};
+				};
+			};
+		};
 		class HitPoints: HitPoints
 		{
 			class HitLTrack
@@ -93,6 +140,26 @@ class CfgVehicles
 		//armor = 60;
 		editorPreview = "";
 		crew = "332nd_Droid_B1_Crewman";
+		class Turrets: Turrets
+		{
+			class MainTurret: MainTurret
+			{
+				class Turrets: Turrets
+				{
+					class CommanderOptics: CommanderOptics
+					{
+						minTurn = -25;
+						maxTurn = 25;
+						minOutTurn = -25;
+						maxOutTurn = 25;
+						isPersonTurret = 0;
+						gunnerAction = "mbt2_slot2b_out";
+						inGunnerMayFire = 1;
+						outGunnerMayFire = 1;
+					};
+				};
+			};
+		};
 		class HitPoints: HitPoints
 		{
 			class HitLTrack
