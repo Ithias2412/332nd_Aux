@@ -69,6 +69,14 @@ class CfgWeapons
 			"332nd_Hammer_II_Mag",
 		};
 	};
+	class 332nd_Hammer_II_Racks: 332nd_Hammer_II
+	{
+		displayName = "[332nd] Hammer II Racks";
+		magazines[] = 
+		{
+			"332nd_Hammer_II_Rack",
+		};
+	};
 	class 332nd_Hammer_II_L: 332nd_Hammer_II
 	{
 		displayName = "[332nd] Hammer II-L";
@@ -359,6 +367,24 @@ class CfgMagazines
 		descriptionShort = "Medium-range, radar-guided, air-to-air missile with explosive warhead";
 		displayName = "[332nd] Hammer II";
 		displayNameShort = "Radar AA";
+		hardpoints[] = 
+		{
+			"332nd_Hammer_II",
+		};
+		mass = 152;
+		maxLeadSpeed = 694.444;
+		maxThrowHoldTime = 2;
+		maxThrowIntensityCoef = 1.4;
+		minThrowIntensityCoef = 0.3;
+		model = "\A3\Weapons_F\DynamicLoadout\PylonMissile_1x_Bomb_04_F.p3d";
+		pylonWeapon = "332nd_Hammer_II";
+		weight = 0;
+	};
+	class 332nd_Hammer_II_Rack: 332nd_Hammer_II_Mag //x4 Hammer 2's on a single pylon, think a double rack of AMRAAMS
+	{
+		ammo = "332nd_Hammer_II_Ammo";
+		author = "Cherryy";
+		count = 4;
 		hardpoints[] = 
 		{
 			"332nd_Hammer_II",

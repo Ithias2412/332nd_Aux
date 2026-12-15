@@ -57,7 +57,7 @@ class CfgVehicles
 	{
 		displayname = "[332nd] Z-95 Headhunter";
 		faction = "332nd_Faction";
-		maxSpeed = 1000;
+		maxSpeed = 600;
 		radarTargetSize = 1;
 		irTargetSize = 1;
 		hiddenselectionstextures[] = 
