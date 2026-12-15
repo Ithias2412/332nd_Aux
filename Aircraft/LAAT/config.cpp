@@ -764,12 +764,29 @@ class CfgVehicles
 					"332nd_Faction"
 				};
 			};
+			class 332nd_Jorge_Custom
+			{
+				displayname="Jorge Custom";
+				author="Cherryy & Jorge";
+				textures[]=
+				{
+					"332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Hull.paa",
+					"332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Wings.paa",
+					"3AS\3AS_Laat\LAATI\data\Weapons_CO.paa",
+					"3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa",
+					"3AS\3AS_Laat\LAATI\data\Interior_CO.paa"
+				};
+				factions[]=
+				{
+					"332nd_Faction"
+				};
+			};
 		};
 		textureList[]=
 		{
-			"332nd_Base_Tex",
-			"332nd_3AS_Base_Tex",
-			1,
+			"332nd_Base_Tex", 1,
+			"332nd_3AS_Base_Tex", 0,
+			"332nd_Jorge_Custom", 0,
 		};
 		class ACE_SelfActions: ACE_SelfActions
 		{
@@ -830,6 +847,21 @@ class CfgVehicles
 					showDisabled=0;
 					runOnHover=0;
 					priority=2.5;
+				};
+				class JorgeCustom
+				{
+					displayName="332nd Jorge Custom";
+					exceptions[]=
+					{
+						"isNotInside",
+						"isNotSwimming",
+						"isNotSitting"
+					};
+					condition="!(isNull objectParent player)";
+					statement="_target setObjectTextureGlobal [0,'332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Hull.paa']; _target setObjectTextureGlobal [1,'332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Wings.paa']; _target setObjectTextureGlobal [2,'3AS\3AS_Laat\LAATI\data\Weapons_CO.paa']; _target setObjectTextureGlobal [3,'3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa']; _target setObjectTextureGlobal [4,'3AS\3AS_Laat\LAATI\data\Interior_CO.paa']";
+					showDisabled=0;
+					runOnHover=0;
+					priority=2;
 				};
 			};
 		};
@@ -1477,12 +1509,29 @@ class CfgVehicles
 					"332nd_Faction"
 				};
 			};
+			class 332nd_Jorge_Custom
+			{
+				displayname="Jorge Custom";
+				author="Cherryy & Jorge";
+				textures[]=
+				{
+					"332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Hull.paa",
+					"332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Wings.paa",
+					"3AS\3AS_Laat\LAATI\data\Weapons_CO.paa",
+					"3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa",
+					"3AS\3AS_Laat\LAATI\data\Interior_CO.paa"
+				};
+				factions[]=
+				{
+					"332nd_Faction"
+				};
+			};
 		};
 		textureList[]=
 		{
-			"332nd_Base_Tex",
-			"332nd_3AS_Base_Tex",
-			1,
+			"332nd_Base_Tex", 1,
+			"332nd_3AS_Base_Tex", 0,
+			"332nd_Jorge_Custom", 0,
 		};
 		class ACE_SelfActions: ACE_SelfActions
 		{
@@ -1543,6 +1592,21 @@ class CfgVehicles
 					showDisabled=0;
 					runOnHover=0;
 					priority=2.5;
+				};
+				class JorgeCustom
+				{
+					displayName="332nd Jorge Custom";
+					exceptions[]=
+					{
+						"isNotInside",
+						"isNotSwimming",
+						"isNotSitting"
+					};
+					condition="!(isNull objectParent player)";
+					statement="_target setObjectTextureGlobal [0,'332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Hull.paa']; _target setObjectTextureGlobal [1,'332nd_Aux\Aircraft\LAAT\Tex\332nd_LAAT_Jorge_Wings.paa']; _target setObjectTextureGlobal [2,'3AS\3AS_Laat\LAATI\data\Weapons_CO.paa']; _target setObjectTextureGlobal [3,'3AS\3AS_Laat\LAATI\data\Weapon_Details_CO.paa']; _target setObjectTextureGlobal [4,'3AS\3AS_Laat\LAATI\data\Interior_CO.paa']";
+					showDisabled=0;
+					runOnHover=0;
+					priority=2;
 				};
 			};
 		};
