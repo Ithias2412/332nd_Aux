@@ -1,0 +1,55 @@
+params [["_pos", [0, 0, 0], [[]]], ["_radius", 250, [0]], ["_garrison", 20, [0]], ["_perBuilding", 3, [0]], ["_patrols", 3, [0]], ["_patrolSize", 4, [0]], ["_poolName", "B1", [""]], ["_hold", true, [true]], ["_dynSim", true, [true]], ["_caller", objNull, [objNull]]];
+if (!isServer) exitWith {};
+private _say = { if (!isNull _caller) then { ["trd_pop_msg", [_this], _caller] call CBA_fnc_targetEvent; }; };
+_radius = (_radius max 20) min 1500;
+_perBuilding = (round _perBuilding) max 1;
+_garrison = (round _garrison) max 0;
+_patrols = (round _patrols) max 0;
+_patrolSize = (round _patrolSize) max 1;
+private _poolCfg = configNull;
+{ if ((configName _x) isEqualTo _poolName) exitWith { _poolCfg = _x; }; } forEach (call trd_pop_fnc_pools);
+if (isNull _poolCfg) exitWith { format ["Populate AO: unknown unit pool %1.", _poolName] call _say; };
+private _valid = { isClass (configFile >> "CfgVehicles" >> _x) && {getNumber (configFile >> "CfgVehicles" >> _x >> "scope") >= 1} };
+private _units = (getArray (_poolCfg >> "units")) select _valid;
+private _leaders = (getArray (_poolCfg >> "leaders")) select _valid;
+if (_units isEqualTo []) exitWith { "Populate AO: none of the pool's unit classes are loaded." call _say; };
+if (_leaders isEqualTo []) then { _leaders = _units; };
+private _sideNum = getNumber (configFile >> "CfgVehicles" >> (_units select 0) >> "side");
+private _side = [east, west, independent, civilian] select ((_sideNum max 0) min 3);
+private _cap = trd_pop_maxUnits;
+_garrison = _garrison min _cap;
+_patrols = _patrols min floor ((_cap - _garrison) / _patrolSize);
+private _jobs = [];
+private _slot = 0;
+private _left = _garrison;
+private _buildings = nearestObjects [_pos, ["House", "Building"], _radius, true];
+{
+	if (_left <= 0) exitWith {};
+	private _spots = (_x buildingPos -1) call BIS_fnc_arrayShuffle;
+	if (_spots isNotEqualTo []) then {
+		private _take = (_perBuilding min _left) min (count _spots);
+		_jobs pushBack ["group", _slot];
+		for "_i" from 0 to (_take - 1) do {
+			private _class = [selectRandom _units, selectRandom _leaders] select (_i isEqualTo 0);
+			_jobs pushBack ["unit", _slot, _class, _spots select _i, true];
+		};
+		_left = _left - _take;
+		_slot = _slot + 1;
+	};
+} forEach (_buildings call BIS_fnc_arrayShuffle);
+private _garrisoned = _garrison - _left;
+for "_p" from 1 to _patrols do {
+	_jobs pushBack ["group", _slot];
+	_jobs pushBack ["pstart", _slot, _pos, _radius];
+	for "_i" from 1 to _patrolSize do { _jobs pushBack ["punit", _slot, [selectRandom _units, selectRandom _leaders] select (_i isEqualTo 1)]; };
+	_jobs pushBack ["proute", _slot, _pos, _radius];
+	_slot = _slot + 1;
+};
+private _sideGroups = { (side _x) isEqualTo _side } count allGroups;
+if ((_sideGroups + _slot) > 280) exitWith { format ["Populate AO: this would need %1 groups and the side already has %2 (limit 288). Use fewer buildings or patrols.", _slot, _sideGroups] call _say; };
+if (_jobs isEqualTo []) exitWith { "Populate AO: no buildings with positions and no patrols, so nothing to spawn." call _say; };
+if (_dynSim && {!dynamicSimulationSystemEnabled}) then { enableDynamicSimulationSystem true; };
+format ["Populate AO: spawning %1 garrison units and %2 patrols of %3. Short gaps between batches are normal.", _garrisoned, _patrols, _patrolSize] call _say;
+private _groups = [];
+_groups resize _slot;
+[[_jobs, _groups, _side, _hold, _dynSim, _caller, [0]]] call trd_pop_fnc_spawnBatch;
