@@ -53,7 +53,6 @@ class cfgWeapons
 
 class CfgVehicles
 {
-	class HitPoints;
 	class JLTS_Clone_P2_DC15A_SC;
 	class 332nd_Uniform_Clone_Body_Senate_Guard_veh: JLTS_Clone_P2_DC15A_SC
 	{
@@ -72,7 +71,7 @@ class CfgVehicles
 			"\332nd_Aux\Uniforms\Tex\332nd_Clone_SCTrooper_armor2_co.paa",
 			"\332nd_Aux\Uniforms\Tex\332nd_Clone_SCTrooper_shoulder_co.paa",
 		};
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{

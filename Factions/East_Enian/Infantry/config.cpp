@@ -20,7 +20,6 @@ class CfgPatches
 class CfgVehicles 
 {
     class 3AS_U_CIS_Light;
-	class HitPoints;
 	class IDA_Imperial_Backpack;
 
     class 332nd_Enia_Base: 3AS_U_CIS_Light 
@@ -45,7 +44,7 @@ class CfgVehicles
 			"JMSLLTE_empire\data\body\of_body_mudtrooper_co.paa",
 			"332nd_Aux\Factions\East_Enian\Infantry\Tex\East_Enian_Uniform.paa"
 		};
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{

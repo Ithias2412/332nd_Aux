@@ -41,14 +41,13 @@ class 332nd_Uniform_Marine_CT: SEA_Uniform_GM_Plastic_21
 
 class CfgVehicles
 {
-	class HitPoints;
 	class SEA_GM_Base_21_Plastic;
 	class 332nd_Uniform_Marine_CT_Veh: SEA_GM_Base_21_Plastic
 	{
 		scope=1;
 		uniformClass="332nd_Uniform_Marine_CT";
 		model = "JLTS_AE_GM\SEA_Uniform_GM_Plastic.p3d";
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{

@@ -54,7 +54,6 @@ class cfgWeapons
 
 class CfgVehicles
 {
-	class HitPoints;
 	class JMSLLTE_EmpOfficerCoat_green_F;
 	class JMSGD_CloneOfficer_gr_F;
 	
@@ -63,7 +62,7 @@ class CfgVehicles
 		scope=1;
 		uniformClass="332nd_Uniform_Zeus_Field";
 		model = "\JMSLLTE_empire_m\officerCoat.p3d";
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{
@@ -239,7 +238,7 @@ class CfgVehicles
 		scope=1;
 		uniformClass="332nd_Uniform_Zeus_Deck";
 		model = "\JMSGD_clones\officer.p3d";
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{

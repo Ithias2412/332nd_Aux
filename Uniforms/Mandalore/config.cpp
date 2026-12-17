@@ -101,14 +101,13 @@ class cfgWeapons
 
 class CfgVehicles
 {
-	class HitPoints;
 	class SFA_Rev_Rifleman;
 	class SFA_Crusader_RM;
 	class 332nd_Uniform_Revanite_Armor_veh: SFA_Rev_Rifleman
 	{
 		scope=1;
 		uniformClass="332nd_Uniform_Revanite_Armor";		
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{
@@ -285,7 +284,7 @@ class CfgVehicles
 	{
 		scope=1;
 		uniformClass="332nd_Uniform_Crusader_RM_Armor";		
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{

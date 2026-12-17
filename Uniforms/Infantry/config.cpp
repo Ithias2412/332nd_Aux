@@ -839,7 +839,6 @@ class cfgWeapons
 
 class CfgVehicles
 {
-	class HitPoints;
 	class JLTS_Clone_P2_DC15A;
 	class 332nd_Uniform_Clone_CR_Veh: JLTS_Clone_P2_DC15A
 	{
@@ -859,7 +858,7 @@ class CfgVehicles
 			"\MRC\JLTS\characters\CloneArmor\data\Clone_armor2_clean.rvmat",
 		};
 		*/
-		class HitPoints: HitPoints
+		class HitPoints
 		{
 			class HitFace
 			{
