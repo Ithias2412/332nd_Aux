@@ -1,0 +1,5 @@
+["trd_msn_dynGroups", "CHECKBOX", ["Dynamic groups", "Players can make and join groups with the U menu. Zeus can change this during the mission."], ["332nd Mission Helpers", "Helpers"], false, 1] call CBA_fnc_addSetting;
+["trd_msn_respawnStart", "CHECKBOX", ["Respawn at start position", "Players respawn where they first spawned in, instead of at the respawn point."], ["332nd Mission Helpers", "Helpers"], false, 1] call CBA_fnc_addSetting;
+["trd_msn_restoreLoadout", "CHECKBOX", ["Restore arsenal loadout on respawn", "When a player closes the ACE arsenal, that loadout is kept and given back on respawn."], ["332nd Mission Helpers", "Helpers"], true, 1] call CBA_fnc_addSetting;
+["trd_msn_dynSimStart", "CHECKBOX", ["Dynamic simulation at start", "The server turns on dynamic simulation for all AI groups when the mission starts."], ["332nd Mission Helpers", "Dynamic simulation"], false, 1] call CBA_fnc_addSetting;
+["trd_msn_dynSimDistance", "SLIDER", ["Group activation distance (m)", "AI groups wake up when a player is this close."], ["332nd Mission Helpers", "Dynamic simulation"], [200, 3000, 800, 0], 1] call CBA_fnc_addSetting;
