@@ -5,7 +5,7 @@ class CfgPatches
 		units[] = {};
 		weapons[] = {};
 		requiredVersion = 0.1;
-		requiredAddons[] = {"cba_main", "cba_xeh", "cba_settings", "ace_common", "ace_interact_menu"};
+		requiredAddons[] = {"cba_main", "cba_xeh", "cba_settings", "ace_common", "ace_interact_menu", "A3_UI_F"};
 	};
 };
 
@@ -26,6 +26,20 @@ class CfgFunctions
 			class toPlayer {};
 			class show {};
 			class chatPm {};
+			class pauseMenu {};
+			class pauseSend {};
 		};
+	};
+};
+
+class Extended_DisplayLoad_EventHandlers
+{
+	class RscDisplayInterrupt
+	{
+		trd_adm = "_this call trd_adm_fnc_pauseMenu";
+	};
+	class RscDisplayMPInterrupt
+	{
+		trd_adm = "_this call trd_adm_fnc_pauseMenu";
 	};
 };
