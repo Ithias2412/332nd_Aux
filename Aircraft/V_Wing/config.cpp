@@ -95,7 +95,12 @@ class CfgVehicles
 			"CMFlareLauncher",
 		};
 		hiddenselections[] = {"camo1","camo4","camo5"};
-		hiddenselectionstextures[] = {"3AS\3AS_Vwing\data\vwing_main_co.paa","3AS\3AS_Vwing\data\Vwing_AstromechDroid_co.paa","3AS\3AS_Vwing\data\vwing_wings_co.paa"};
+		hiddenselectionstextures[] = 
+		{
+		"332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Main.paa",
+		"3AS\3AS_Vwing\data\Vwing_AstromechDroid_co.paa",
+		"332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Wings.paa"
+		};
 		stallSpeed = 100;
 		airBrake = 55;
 		airBrakeFrictionCoef = 60;
