@@ -46,6 +46,7 @@ class components;
 
 class CfgVehicles
 {
+	class ACE_SelfActions;
 	class thingX;
 	class Motorcycle;
 	class Air;
@@ -101,6 +102,8 @@ class CfgVehicles
 		"3AS\3AS_Vwing\data\Vwing_AstromechDroid_co.paa",
 		"332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Wings.paa"
 		};
+		/* cursor = "EmptyCursor";
+		cursorAim = "mg"; */  //wanna play with this and make it the bf2 aircraft cursor
 		stallSpeed = 100;
 		airBrake = 55;
 		airBrakeFrictionCoef = 60;
@@ -113,6 +116,72 @@ class CfgVehicles
 				weapon = "332nd_V_Wing_Cannon";
 			};
 		};
+		class Components: Components
+		{
+			class TransportPylonsComponent
+			{
+				UIPicture = "332nd_Aux\Aircraft\V_Wing\Vwing_pylons.paa";
+				class Presets
+				{
+					class Empty
+					{
+						displayName = "Empty";
+						attachment[] = {};
+					};
+				};
+				class Pylons
+				{
+					class Pylons1
+					{
+						attachment="332nd_Hammer_II_Mag";
+						priority=10;
+						hardpoints[]=
+						{
+							"332nd_Hammer_I",
+							"332nd_Hammer_II_L",
+							"332nd_Forge_I",
+						};
+						turret[]={0};
+						UIposition[] = {0.25,0.25};
+					};
+					class Pylons2: Pylons1
+					{
+						mirroredMissilePos = 1;
+						UIposition[] = {0.25,0.45};
+					};
+				};
+			};
+		};
+		/* class ACE_SelfActions: ACE_SelfActions
+		{
+			class Style_Changer
+            {
+                displayName = "Change Camo";
+                exceptions[] = {"isNotInside","isNotSwimming","isNotSitting"};
+                showDisabled = 0;
+                priority = 2;
+                class 332nd_Base_Tex
+                {
+                    displayName="332nd Base Variant ";
+                    exceptions[]=
+                    {
+                        "isNotInside",
+                        "isNotSwimming",
+                        "isNotSitting"
+                    };
+                    condition="!(isNull objectParent player)";
+                    statement="_target setObjectTextureGlobal [0,'332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Main.paa']; _target setObjectTextureGlobal [1,'3AS\3AS_Vwing\data\Vwing_AstromechDroid_co.paa']; _target setObjectTextureGlobal [2,'332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Wings.paa'];";
+                    showDisabled=0;
+                    runOnHover=0;
+                    priority=2.5;
+                };
+                class 332nd_Cherryy: 332nd_Base_Tex
+                {
+                    displayName="332nd Cherryy Custom";
+                    statement="_target setObjectTextureGlobal [0,'332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Main.paa']; _target setObjectTextureGlobal [1,'3AS\3AS_Vwing\data\Vwing_AstromechDroid_co.paa']; _target setObjectTextureGlobal [2,'332nd_Aux\Aircraft\V_Wing\tex\332nd_VWing_Wings_Cherryy.paa'];";
+                };
+            };
+		}; */
 	};
 };
 
@@ -139,8 +208,8 @@ class CfgAmmo
 	{
 		warheadName = "AP";
 		explosive = 0;
-		model = "\3AS\3AS_Weapons\Data\tracer_blue";
-        effectFly = "3AS_PlasmaBolt_Medium_Blue_Fly";
+		model = "\3AS\3AS_Weapons\Data\tracer_blue";  //comment out to return to green, currrently tracer is blue with a green muzzle flash so *shrugs*
+        effectFly = "3AS_PlasmaBolt_Medium_Blue_Fly"; //comment out to return to green, currrently tracer is blue with a green muzzle flash so *shrugs*
 	};
 }
 
